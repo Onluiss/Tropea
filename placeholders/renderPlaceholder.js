@@ -1,0 +1,25 @@
+// placeholders/renderPlaceholder.js
+"use strict";
+
+import { isBrowser } from '../utils/isBrowser.js';
+import { getTimerContent } from './getTimerContent.js';
+import { getAvatarContent } from './getAvatarContent.js';
+
+const placeholderCache = new Map();   // fuori da tutto
+
+export function renderPlaceholder(isTimer, userNum, userName, fallbackHtml) {
+  if (!isBrowser()) return;
+
+  if (!userName) return fallbackHtml;
+
+  const key = `${isTimer}-${userNum}-${userName}`;
+  if (placeholderCache.get(key)) return placeholderCache.get(key);
+
+  const html = isTimer
+    ? getTimerContent(userNum, userName)
+    : getAvatarContent(userNum, userName);
+  placeholderCache.set(key, html);
+  return html;
+}
+
+if (typeof window !== 'undefined') window.renderPlaceholder = renderPlaceholder;
